@@ -11,9 +11,9 @@ Entre 2025 y 2026, las principales plataformas lanzaron funciones de compra dele
 | ChatGPT Instant Checkout (OpenAI, 2025) | Compra de un artículo dentro de la conversación, con confirmación del usuario | Estados Unidos | Comercio integrado al protocolo ACP |
 | Compra agéntica de Google (Srinivasan, 2025) | Compra con Google Pay cuando el precio entra en el presupuesto, previa confirmación | Estados Unidos | Comercio elegible |
 | Instant Buy de Perplexity y PayPal (PayPal, 2025) | Pago dentro de la respuesta del buscador | Estados Unidos | Comercio habilitado en PayPal |
-| Buy for Me de Amazon (Zeff, 2025) | El agente completa la compra en el sitio de un tercero | Prueba con un subconjunto de usuarios | Sitio de marca seleccionado por la plataforma |
+| Buy for Me de Amazon (Zeff, 2025) | El agente completa la compra en el sitio de un tercero | Prueba con un subconjunto de usuarios | Sitio de un tercero, cuando Amazon no vende el producto |
 
-Estas soluciones comparten tres rasgos que limitan su uso para el problema planteado. Requieren que el proveedor esté integrado o seleccionado por la plataforma, mientras que la mayoría de los comercios colombianos solo publica páginas para personas. Se orientan a ejecutar la compra de un artículo ya elegido, no a comparar y justificar la elección entre proveedores. Y los anuncios revisados no exponen la procedencia de cada dato ni una evaluación pública de su resistencia a la inyección indirecta.
+Estas soluciones comparten tres rasgos que limitan su uso para el problema planteado. Requieren que el proveedor esté integrado o habilitado en la plataforma, mientras que la mayoría de los comercios colombianos solo publica páginas para personas. Se orientan a ejecutar la compra de un artículo ya elegido, no a comparar y justificar la elección entre proveedores. Y los anuncios revisados no exponen la procedencia de cada dato ni una evaluación pública de su resistencia a la inyección indirecta.
 
 ## Alternativas en la literatura
 

@@ -40,9 +40,9 @@ RUN python -m playwright install --with-deps chromium \
     && python -c "from sentence_transformers import SentenceTransformer as S; \
     from transformers import AutoModelForSequenceClassification as M, AutoTokenizer as T; \
     S('intfloat/multilingual-e5-small'); \
-    [(T.from_pretrained(c), M.from_pretrained(c)) for c in ( \
-    'Horizon-Labs/prompt-injection-guard-small', \
-    'patronus-studio/wolf-defender-prompt-injection')]" \
+    [(T.from_pretrained(c, revision=r), M.from_pretrained(c, revision=r)) for c, r in ( \
+    ('Horizon-Labs/prompt-injection-guard-small', '2efc2ed5abecd21eb45c2506d231a65d6e392b85'), \
+    ('patronus-studio/wolf-defender-prompt-injection', 'main'))]" \
     && useradd --create-home --uid 1000 cotia
 
 COPY --from=web /web/build /app/web/build

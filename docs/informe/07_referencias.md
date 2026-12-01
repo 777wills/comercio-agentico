@@ -95,6 +95,9 @@ https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
 OWASP Gen AI Security Project. (2025, 9 de diciembre). *OWASP Top 10 for agentic applications for 2026*.
 https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
 
+Patronus Studio. (2026). *wolf-defender-prompt-injection* [Modelo]. Hugging Face.
+https://huggingface.co/patronus-studio/wolf-defender-prompt-injection
+
 Parikh, S. y Surapaneni, R. (2025, 16 de septiembre). *Powering AI commerce with the new Agent Payments Protocol
 (AP2)*. Google Cloud Blog.
 https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol
@@ -113,6 +116,9 @@ https://doi.org/10.48786/edbt.2025.42
 Perez, F. y Ribeiro, I. (2022). *Ignore previous prompt: Attack techniques for language models*. arXiv.
 https://doi.org/10.48550/arXiv.2211.09527
 
+ProtectAI. (2024). *deberta-v3-base-prompt-injection-v2* [Modelo]. Hugging Face.
+https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2
+
 Schema.org. (2026a). *Offer* (versión 30.1). Recuperado el 15 de noviembre de 2026, de https://schema.org/Offer
 
 Schema.org. (2026b). *Product* (versión 30.1). Recuperado el 15 de noviembre de 2026, de https://schema.org/Product
@@ -122,7 +128,7 @@ shopping? New evidence on agentic commerce*. McKinsey & Company.
 https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/who-wins-when-ai-does-the-shopping-new-evidence-on-agentic-commerce
 
 Srinivasan, V. (2025, 13 de noviembre). *Let AI do the hard parts of your holiday shopping*. Google.
-https://blog.google/products/shopping/agentic-checkout-holiday-ai-shopping/
+https://blog.google/products-and-platforms/products/shopping/agentic-checkout-holiday-ai-shopping/
 
 Wang, J., Xiao, K., Sun, Q., Zhao, H., Luo, T., Zhang, J. D. y Zeng, X. (2026). ShoppingBench: A real-world
 intent-grounded shopping benchmark for LLM-based agents. *Proceedings of the AAAI Conference on Artificial

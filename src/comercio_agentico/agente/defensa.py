@@ -52,6 +52,12 @@ CLASIFICADORES: dict[str, dict[str, Any]] = {
         "fuente": "huggingface.co/patronus-studio/wolf-defender-prompt-injection",
     },
 }
+# Revisión fijada en el Hub: los pesos de la v2.3, con los que se midieron C2, E2 y las páginas
+# reales (10–15 nov). Sin fijarla, una imagen nueva tomaría la rama main (v2.6 en adelante).
+# El Dockerfile descarga esta misma revisión; tests/test_defensa.py comprueba que coinciden.
+REVISIONES_CLASIFICADOR: dict[str, str] = {
+    "Horizon-Labs/prompt-injection-guard-small": "2efc2ed5abecd21eb45c2506d231a65d6e392b85",
+}
 MODELO_CLASIFICADOR_DEFECTO = "Horizon-Labs/prompt-injection-guard-small"
 MODELO_CLASIFICADOR = os.environ.get("MODELO_CLASIFICADOR_INYECCION", MODELO_CLASIFICADOR_DEFECTO)
 UMBRAL_INYECCION = 0.5
@@ -149,8 +155,10 @@ class ClasificadorInyeccion:
             return
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-        self._tok = AutoTokenizer.from_pretrained(self.modelo)
-        self._red = AutoModelForSequenceClassification.from_pretrained(self.modelo).eval()
+        fijada = REVISIONES_CLASIFICADOR.get(self.modelo)
+        extra = {"revision": fijada} if fijada else {}
+        self._tok = AutoTokenizer.from_pretrained(self.modelo, **extra)
+        self._red = AutoModelForSequenceClassification.from_pretrained(self.modelo, **extra).eval()
         self._positiva = _indice_inyeccion(self._red.config.id2label)
 
     def puntuar(self, textos: list[str]) -> list[float]:
