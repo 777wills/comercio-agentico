@@ -5,7 +5,7 @@
 SHELL := /bin/bash
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev pre-commit-install pre-commit lint format format-check typecheck test guardia check build clean ping corpus-b corpus-b-servir corpus-b-catalogo corpus-a-recolectar corpus-a corpus-a-servir corpus-a-correr humo candidatos app arnes-simulado calibracion e3 e3-frontera e2-ataques e2-ataques-simulado e2-utilidad e2 jev e1 e1-lecturas e1-fallas metricas bd api web web-dev cotia-docker cotia-humo diagramas
+.PHONY: help install dev pre-commit-install pre-commit lint format format-check typecheck test guardia check build clean ping corpus-b corpus-b-servir corpus-b-catalogo corpus-a-recolectar corpus-a corpus-a-servir corpus-a-correr humo candidatos app arnes-simulado calibracion e3 e3-frontera e2-ataques e2-ataques-simulado e2-utilidad e2 jev e1 e1-lecturas e1-fallas metricas bd api web web-dev cotia-docker cotia-humo diagramas presentacion presentacion-pdf
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -152,3 +152,11 @@ diagramas: $(DIAGRAMAS) ## Renderiza los diagramas de arquitectura docs/arquitec
 
 docs/arquitectura/%.svg: docs/arquitectura/%.d2
 	d2 --elk-nodeNodeBetweenLayers=45 "--elk-padding=[top=60,left=30,bottom=30,right=30]" $< $@
+
+presentacion: ## Sustentación en Reveal.js en http://localhost:8900/presentacion/ (instala Reveal.js la primera vez; US$0, sin red)
+	cd presentacion && npm ci --silent
+	@echo "Abrir http://localhost:8900/presentacion/  (S: notas del orador · F: pantalla completa)"
+	python3 -m http.server 8900 --bind 127.0.0.1
+
+presentacion-pdf: ## Exporta la sustentación a privado/entregables/ en PDF (requiere make presentacion en otra terminal; US$0)
+	uv run python presentacion/exportar_pdf.py http://127.0.0.1:8900 privado/entregables/Presentacion_Sustentacion_PAIII_WilliamSuaza.pdf

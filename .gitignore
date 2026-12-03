@@ -57,3 +57,7 @@ resultados/informes/*_simulado/
 
 # Tiendas del corpus A reconstruidas: se generan con `make corpus-a` desde los hechos versionados
 corpus/a_real/sitio/
+
+# Presentación de la sustentación: dependencias y video de la demo (se regeneran o pesan demasiado)
+presentacion/node_modules/
+presentacion/media/
