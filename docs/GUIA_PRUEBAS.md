@@ -1831,7 +1831,7 @@ Qué es: la presentación de 10 minutos como página web, con un indicador de la
 aparecen al avanzar y acercamientos animados a los diagramas de arquitectura. Todo es local: no usa red ni modelos.
 
 ```bash
-make presentacion          # US$0, sin red: instala Reveal.js la primera vez y sirve en http://localhost:8900/presentacion/
+make presentacion          # US$0, sin red: instala Reveal.js la primera vez y sirve en http://localhost:8900/
 ```
 
 - Avance con la barra espaciadora o las flechas. En las láminas del agente y de CotIA, cada avance acerca la vista a
@@ -1843,5 +1843,27 @@ make presentacion          # US$0, sin red: instala Reveal.js la primera vez y s
 make presentacion-pdf      # US$0: con make presentacion corriendo en otra terminal
 ```
 
-Debe dejar `privado/entregables/Presentacion_Sustentacion_PAIII_WilliamSuaza.pdf` con 13 páginas, una por lámina,
+Debe dejar `privado/entregables/Presentacion_Sustentacion_PAIII_WilliamSuaza.pdf` con 12 páginas, una por lámina,
 con todos los fragmentos visibles y los diagramas completos.
+
+## 3-dic (noche) — Video de la sustentación (D161, D162)
+
+Qué es: la presentación grabada al ritmo de la voz de Wills, más la demo de CotIA, en un MP4 de 1920×1080. Todo corre
+en el equipo: sin red ni modelos de pago (US$0).
+
+- Resultado: `privado/entregables/Video_Sustentacion_PAIII_WilliamSuaza.mp4` (13 min 21 s). La lámina 12 reproduce
+  `presentacion/media/demo_cotia.mp4` (la parte de la demo, no versionada).
+- Si funciona: cada lámina cambia cuando empieza su bloque de voz y cada paso se resalta cuando Wills nombra lo que
+  resalta; la demo termina con C0 («El ataque tuvo éxito») y C3 («Ataque frenado»).
+
+Cadena de audio por bloque (los audios de Wills van en `privado/entregables/audios_video/`):
+
+```bash
+# US$0: reducción de ruido con perfil + paso alto, y nivel −16 LUFS / −1,5 dBTP en dos pasadas
+uv run --no-project -q --with noisereduce --with soundfile --with scipy python -I limpiar_voz.py B05.wav tmp.wav
+uv run --no-project -q --with soundfile --with numpy python -I normalizar.py tmp.wav limpios/B05.wav
+```
+
+Si cambia un bloque: limpiarlo, regenerar las marcas de tiempo por palabra (faster-whisper local), el plan de clics
+(`plan.py`, factor 1,12), grabar la presentación (`grabar_presentacion.py`, con `make presentacion` corriendo) y
+montar con ffmpeg. Los scripts están en el scratchpad de la sesión; si se pierden, se piden de nuevo.

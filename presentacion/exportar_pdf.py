@@ -14,7 +14,7 @@ async def exportar(url_base: str, salida: str) -> None:
     async with async_playwright() as p:
         navegador = await p.chromium.launch()
         pagina = await navegador.new_page(viewport={"width": 1280, "height": 720})
-        await pagina.goto(f"{url_base}/presentacion/index.html?print-pdf")
+        await pagina.goto(f"{url_base}/index.html?print-pdf")
         await pagina.wait_for_function("window.Reveal && window.Reveal.isReady()")
         await pagina.wait_for_timeout(1500)  # fuentes y SVG
         await pagina.pdf(path=salida, prefer_css_page_size=True, print_background=True)

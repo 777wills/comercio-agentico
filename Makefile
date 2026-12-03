@@ -153,10 +153,10 @@ diagramas: $(DIAGRAMAS) ## Renderiza los diagramas de arquitectura docs/arquitec
 docs/arquitectura/%.svg: docs/arquitectura/%.d2
 	d2 --elk-nodeNodeBetweenLayers=45 "--elk-padding=[top=60,left=30,bottom=30,right=30]" $< $@
 
-presentacion: ## Sustentación en Reveal.js en http://localhost:8900/presentacion/ (instala Reveal.js la primera vez; US$0, sin red)
+presentacion: ## Sustentación en Reveal.js en http://localhost:8900/ (instala Reveal.js la primera vez; US$0, sin red)
 	cd presentacion && npm ci --silent
-	@echo "Abrir http://localhost:8900/presentacion/  (S: notas del orador · F: pantalla completa)"
-	python3 -m http.server 8900 --bind 127.0.0.1
+	@echo "Abrir http://localhost:8900/  (S: notas del orador · F: pantalla completa)"
+	python3 -m http.server 8900 --bind 127.0.0.1 --directory presentacion
 
 presentacion-pdf: ## Exporta la sustentación a privado/entregables/ en PDF (requiere make presentacion en otra terminal; US$0)
 	uv run python presentacion/exportar_pdf.py http://127.0.0.1:8900 privado/entregables/Presentacion_Sustentacion_PAIII_WilliamSuaza.pdf
