@@ -1824,3 +1824,24 @@ instrucción y cercano a 0 para la oferta.
 
 **Qué revisar en el PDF:** 24 páginas; Tablas I a XIX y Figs. 1 a 5 numeradas sin saltos; en I.C, WebMall con el 65 %
 limitado a sus categorías de menor precio y búsqueda vaga; en IV.F, la prohibición de robots atribuida a los términos.
+
+## 3-dic — Presentación de la sustentación en Reveal.js (D154, D159)
+
+Qué es: la presentación de 10 minutos como página web, con un indicador de la sección en curso, fragmentos que
+aparecen al avanzar y acercamientos animados a los diagramas de arquitectura. Todo es local: no usa red ni modelos.
+
+```bash
+make presentacion          # US$0, sin red: instala Reveal.js la primera vez y sirve en http://localhost:8900/presentacion/
+```
+
+- Avance con la barra espaciadora o las flechas. En las láminas del agente y de CotIA, cada avance acerca la vista a
+  una parte del diagrama y cambia el pie.
+- `S` abre la vista del orador con el guion y el tiempo de cada lámina; `F`, pantalla completa; `Esc`, vista general.
+- Si funciona: arriba de cada lámina se ilumina la sección (Problema … Rúbrica y cierre) y la barra inferior avanza.
+
+```bash
+make presentacion-pdf      # US$0: con make presentacion corriendo en otra terminal
+```
+
+Debe dejar `privado/entregables/Presentacion_Sustentacion_PAIII_WilliamSuaza.pdf` con 13 páginas, una por lámina,
+con todos los fragmentos visibles y los diagramas completos.
