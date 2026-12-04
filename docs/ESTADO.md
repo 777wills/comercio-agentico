@@ -890,3 +890,16 @@ El `.env` nunca se lee ni se muestra en las sesiones: las claves se cargan en un
   - `…_subtitulado.mp4`, con los subtítulos quemados;
   - `….srt`.
 - Gasto: US$0.
+
+### 4-dic — CotIA lista para pruebas en vivo en Railway (Claude Code · Opus 5.5)
+
+- Revisado el panel de Railway:
+  - réplica con 4 vCPU y 8 GB;
+  - healthcheck en `/api/salud` con 300 s;
+  - reinicio ante falla (10 intentos);
+  - «Wait for CI» activo;
+  - uso del ciclo US$1,64 de US$5 incluidos, con tope de cómputo de US$10.
+- Siguiendo D118, se **desactivó Serverless** para que el servicio no se duerma durante las pruebas.
+- **Pendiente:**
+  - Wills hace una consulta de calentamiento con Flash y su clave;
+  - cuando terminen las pruebas, se reactiva Serverless (Settings → Deploy → Serverless → Deploy). Encendido continuo cuesta ≈ US$0,70/día.
