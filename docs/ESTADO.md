@@ -881,3 +881,12 @@ El `.env` nunca se lee ni se muestra en las sesiones: las claves se cargan en un
 - **PDF de la presentación.** Se volvió a exportar con 12 páginas. La lámina de la rúbrica ahora sale con los 14 criterios marcados (antes salían sin chulo).
 - **Gasto:** US$0.
 - **Siguiente paso:** Wills revisa el video y la presentación; después, la presustentación y la sustentación.
+
+### 4-dic — Subtítulos del video (Claude Code · Opus 5.5)
+
+- 243 subtítulos en español, creados desde las marcas de tiempo palabra por palabra de Whisper y corregidos contra el guion: nombres propios (DeepSeek, Claude Haiku, OWASP, CotIA, MCP, LangGraph, Railway), cifras y dos alucinaciones de Whisper («Gracias») eliminadas. Tienen como máximo dos líneas de 42 caracteres y van en la franja inferior, sin tapar el contenido de las láminas.
+- Entregables en `privado/entregables/`:
+  - `Video_Sustentacion_PAIII_WilliamSuaza.mp4`, con una pista de subtítulos que se puede activar o desactivar;
+  - `…_subtitulado.mp4`, con los subtítulos quemados;
+  - `….srt`.
+- Gasto: US$0.
