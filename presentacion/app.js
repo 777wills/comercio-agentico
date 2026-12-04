@@ -65,7 +65,7 @@ function aplicarPaso(lamina) {
 		el.classList.toggle('visto', paso >= Number(el.dataset.desde));
 	}
 	for (const p of lamina.querySelectorAll('.pie [data-paso]')) {
-		p.classList.toggle('visible', Number(p.dataset.paso) === paso);
+		p.classList.toggle('visible', p.dataset.paso.split(/\s+/).map(Number).includes(paso));
 	}
 }
 
@@ -116,6 +116,15 @@ function entrar(lamina) {
 function prepararVideo() {
 	const video = document.querySelector('.video video');
 	if (!video) return;
+	// En el PDF el video no se dibuja: se imprime su imagen de portada.
+	if (/print-pdf/.test(location.search) && video.poster) {
+		const img = document.createElement('img');
+		img.src = video.poster;
+		img.alt = 'CotIA: recomendación de la consulta en vivo';
+		img.addEventListener('load', () => document.querySelector('.video .falta')?.remove());
+		video.replaceWith(img);
+		return;
+	}
 	video.addEventListener('loadeddata', () => document.querySelector('.video .falta')?.remove());
 }
 
