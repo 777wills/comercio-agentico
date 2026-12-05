@@ -912,6 +912,6 @@ El `.env` nunca se lee ni se muestra en las sesiones: las claves se cargan en un
 - **OpenRouter:** saldo de US$18,60, prepago, sin recarga automática.
 - **LangSmith:** plan Developer gratuito, sin tarjeta.
 - **Local:** base de datos de Docker detenida y servidor de la presentación apagado.
-- **Anthropic:** sin revisar, porque la sesión del navegador no estaba iniciada. Wills debe confirmar que la recarga automática esté apagada.
-- **TypeSafe:** sin revisar.
+- **Anthropic:** revisado tras iniciar sesión Wills. Saldo prepago de US$25,52, recarga automática apagada, sin suscripción.
+- **TypeSafe:** revisado. Crédito prepago de US$4,99 (vence el 10-nov-2027), recarga automática apagada, sin suscripción.
 - Gasto: US$0.
