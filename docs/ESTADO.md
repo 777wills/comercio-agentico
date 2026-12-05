@@ -903,3 +903,15 @@ El `.env` nunca se lee ni se muestra en las sesiones: las claves se cargan en un
 - **Pendiente:**
   - Wills hace una consulta de calentamiento con Flash y su clave;
   - cuando terminen las pruebas, se reactiva Serverless (Settings → Deploy → Serverless → Deploy). Encendido continuo cuesta ≈ US$0,70/día.
+
+### 4-dic — Cierre de servicios tras la sustentación (D164) (Claude Code · Opus 5.5)
+
+- La sustentación salió bien.
+- **Railway:** plan Hobby cancelado. Railway detuvo los despliegues; la suscripción sigue activa hasta el 11-dic y el saldo final es US$0. Antes de cancelar, Serverless se había vuelto a activar en la app; no se activó en Postgres porque Railway advierte que pierde soporte.
+- **GitHub Actions:** evaluación semanal desactivada (`gh workflow disable evaluacion.yml`); el CI sigue activo.
+- **OpenRouter:** saldo de US$18,60, prepago, sin recarga automática.
+- **LangSmith:** plan Developer gratuito, sin tarjeta.
+- **Local:** base de datos de Docker detenida y servidor de la presentación apagado.
+- **Anthropic:** sin revisar, porque la sesión del navegador no estaba iniciada. Wills debe confirmar que la recarga automática esté apagada.
+- **TypeSafe:** sin revisar.
+- Gasto: US$0.
